@@ -291,7 +291,7 @@ GAME_IMPL.count = () => {
     setProgress(i,total);
     const n = 2 + rnd(8);
     const ic = icons[i % icons.length];
-    stageEl.innerHTML = `<p class="prompt">فيه كام واحدة؟</p>
+    stageEl.innerHTML = `<p class="prompt">فيه كام؟</p>
       <div class="items">${Array.from({length:n},()=>icon(ic)).join('')}</div>`;
     speakPrompt();
     const opts = uniq([n, n+1, n-1, n+2, n-2].filter(x=>x>0 && x<=10)).slice(0,4);
@@ -318,8 +318,8 @@ GAME_IMPL.add = () => {
     let a = 1 + rnd(9), b = 1 + rnd(9);
     while (a + b > cap || a + b < 4) { a = 1 + rnd(9); b = 1 + rnd(9); }
     const sum = a + b;
-    stageEl.innerHTML = `<p class="prompt">كام يساوي؟</p><div class="eq">${a} + ${b} = ?</div>`;
-    speak(`كام يساوي ${a} زائد ${b}؟`);
+    stageEl.innerHTML = `<p class="prompt">يساوي كام؟</p><div class="eq">${a} + ${b} = ?</div>`;
+    speak(`${a} زائد ${b} يساوي كام؟`);
     const opts = uniq([sum, sum+1, sum-1, sum+2, sum-2].filter(x=>x>0)).slice(0,4);
     while (opts.length < 4) { const c = 1+rnd(18); if(!opts.includes(c)) opts.push(c); }
     const labels = shuffle(opts);
@@ -432,8 +432,8 @@ GAME_IMPL.mul = () => {
     if (i >= total) { setProgress(total,total); return showEnd(score,total); }
     setProgress(i,total);
     const a = 2 + rnd(4), b = 1 + rnd(5), p = a * b;
-    stageEl.innerHTML = `<p class="prompt">كام يساوي؟</p><div class="eq">${a} × ${b} = ?</div>`;
-    speak(`كام يساوي ${a} في ${b}؟`);
+    stageEl.innerHTML = `<p class="prompt">يساوي كام؟</p><div class="eq">${a} × ${b} = ?</div>`;
+    speak(`${a} في ${b} يساوي كام؟`);
     const opts = uniq([p, p + a, p - a, p + 1, p - 1].filter(x => x > 0)).slice(0,4);
     while (opts.length < 4) { const c = 1 + rnd(30); if (!opts.includes(c)) opts.push(c); }
     const labels = shuffle(opts);
