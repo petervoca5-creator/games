@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f7a5c">
 <title>ألعاب تعليمية - مستر بيتر</title>
-<meta name="description" content="ألعاب تعليمية للأطفال: عدّ، جمع، ضرب، حروف، ترتيب أرقام، وذاكرة. تعمل على الموبايل.">
+<meta name="description" content="ألعاب تعليمية للأطفال: عدّ، جمع، ضرب، حروف عربي وإنجليزي، ترتيب أرقام، ذاكرة، وأسئلة علوم. تعمل على الموبايل.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f7a5c'/><circle cx='32' cy='32' r='15' fill='%23f6b93b'/></svg>">
 <style>
 :root{
@@ -51,6 +51,31 @@ body{
 .t1{background:#e8f5ee} .t2{background:#fff1dd} .t3{background:#fde8e4}
 .t4{background:#e8eefc} .t5{background:#f1eafb} .t6{background:#e6f6f7}
 .foot{text-align:center; color:var(--muted); font-size:12px; margin-top:auto; padding-top:18px}
+
+/* ---------- Sections ---------- */
+.sec{grid-column:1 / -1; margin-top:16px}
+.sec:first-child{margin-top:0}
+.sec h2{font-size:15.5px; margin:0 0 10px; color:var(--green-d); display:flex; align-items:center; gap:10px; font-weight:700}
+.sec h2::after{content:""; flex:1; height:2px; border-radius:2px; background:#e7e0d2}
+.sec .grid{margin-top:0}
+.t7{background:#e6f2ff} .t8{background:#fdeee6} .t9{background:#eaf7ef}
+
+/* ---------- Science + English ---------- */
+.lat{font-family:"Segoe UI", Arial, sans-serif}
+.pic{width:96px; height:96px}
+.pic svg{width:100%; height:100%}
+.qbig{font-size:22px; font-weight:800; line-height:1.55; margin:0; max-width:340px}
+.choices.sci{grid-template-columns:1fr}
+.choices.sci .choice{font-size:17.5px; font-weight:700; line-height:1.45; padding:14px; min-height:0; text-align:right}
+.choices.lat .choice{font-family:"Segoe UI", Arial, sans-serif; font-size:23px; letter-spacing:.5px}
+.why{
+  background:#fff; border-radius:18px; padding:12px 14px; box-shadow:var(--shadow);
+  text-align:right; font-size:15px; line-height:1.65; color:var(--ink);
+  border-right:6px solid var(--sun); max-width:360px
+}
+.why .lbl{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+.why b{color:var(--green-d)}
+.why .ans{font-size:17px; font-weight:800; color:var(--green-d); margin:0 0 8px; line-height:1.5}
 
 /* ---------- Game screen ---------- */
 .top{display:flex; align-items:center; gap:10px; margin-bottom:10px}
@@ -196,6 +221,27 @@ const ICONS = {
   balloon:'<ellipse cx="32" cy="24" rx="15" ry="18" fill="#7b5ea7"/><path d="M32 42l-4 5h8z" fill="#6a4e92"/><path d="M32 47c6 6-6 8 0 14" stroke="#8d8d8d" stroke-width="2" fill="none"/><ellipse cx="26" cy="17" rx="4" ry="6" fill="#fff" opacity=".35"/>',
   flower:'<g fill="#ef6f5b"><circle cx="32" cy="14" r="9"/><circle cx="49" cy="27" r="9"/><circle cx="42" cy="47" r="9"/><circle cx="22" cy="47" r="9"/><circle cx="15" cy="27" r="9"/></g><circle cx="32" cy="32" r="9" fill="#f6b93b"/><path d="M32 41v20" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>',
   car:'<path d="M8 40l4-12c1-4 4-6 8-6h24c4 0 7 2 8 6l4 12v10h-6v-5H14v5H8z" fill="#3a7bd5"/><rect x="18" y="26" width="12" height="9" rx="2" fill="#dff0ff"/><rect x="34" y="26" width="12" height="9" rx="2" fill="#dff0ff"/><circle cx="18" cy="50" r="5" fill="#20313a"/><circle cx="46" cy="50" r="5" fill="#20313a"/>'
+,
+  ball:'<circle cx="32" cy="32" r="24" fill="#ef6f5b"/><path d="M32 8c9 7 9 41 0 48M8 32c7-9 41-9 48 0" stroke="#fff" stroke-width="4" fill="none"/>',
+  cat:'<circle cx="32" cy="37" r="17" fill="#f6b93b"/><path d="M18 26l-3-13 13 7z" fill="#f6b93b"/><path d="M46 26l3-13-13 7z" fill="#f6b93b"/><circle cx="26" cy="35" r="2.6" fill="#20313a"/><circle cx="38" cy="35" r="2.6" fill="#20313a"/><path d="M32 41l-3 3h6z" fill="#ef6f5b"/><path d="M8 38h9M8 44h9M47 38h9M47 44h9" stroke="#20313a" stroke-width="2" stroke-linecap="round"/>',
+  dog:'<circle cx="32" cy="36" r="17" fill="#a9744f"/><ellipse cx="15" cy="33" rx="6" ry="11" fill="#8c5a37"/><ellipse cx="49" cy="33" rx="6" ry="11" fill="#8c5a37"/><circle cx="26" cy="34" r="2.6" fill="#20313a"/><circle cx="38" cy="34" r="2.6" fill="#20313a"/><ellipse cx="32" cy="43" rx="5.5" ry="4" fill="#20313a"/><path d="M32 47v5" stroke="#ef6f5b" stroke-width="3" stroke-linecap="round"/>',
+  egg:'<ellipse cx="32" cy="34" rx="17" ry="23" fill="#fff8e7" stroke="#e7d9b8" stroke-width="2"/>',
+  hat:'<path d="M8 44h48v10H8z" fill="#2b6bbf"/><path d="M19 44V24c0-8 5-13 13-13s13 5 13 13v20z" fill="#3a7bd5"/><rect x="19" y="32" width="26" height="7" fill="#f6b93b"/>',
+  key:'<circle cx="22" cy="22" r="10" fill="none" stroke="#f6b93b" stroke-width="7"/><path d="M29 29l22 22M42 42l6-6M36 48l6-6" stroke="#f6b93b" stroke-width="7" stroke-linecap="round" fill="none"/>',
+  lion:'<circle cx="32" cy="32" r="24" fill="#f6b93b"/><circle cx="32" cy="34" r="16" fill="#e8a33d"/><circle cx="26" cy="31" r="2.6" fill="#20313a"/><circle cx="38" cy="31" r="2.6" fill="#20313a"/><path d="M32 38l-3 3h6z" fill="#20313a"/>',
+  moon:'<mask id="moonmask"><rect width="64" height="64" fill="#fff"/><circle cx="47" cy="23" r="17" fill="#000"/></mask><circle cx="31" cy="32" r="21" fill="#f6b93b" mask="url(#moonmask)"/>',
+  orange:'<circle cx="32" cy="35" r="20" fill="#f39c12"/><path d="M32 15c1-6 7-9 7-9s1 8-7 9z" fill="#4caf50"/>',
+  pen:'<rect x="25" y="6" width="14" height="38" rx="3" fill="#3a7bd5"/><path d="M25 44h14l-7 14z" fill="#f6b93b"/><rect x="25" y="14" width="14" height="6" fill="#dff0ff"/>',
+  rabbit:'<ellipse cx="24" cy="14" rx="5" ry="14" fill="#f4f4f4" stroke="#dcdcdc" stroke-width="2"/><ellipse cx="40" cy="14" rx="5" ry="14" fill="#f4f4f4" stroke="#dcdcdc" stroke-width="2"/><circle cx="32" cy="39" r="16" fill="#f4f4f4" stroke="#dcdcdc" stroke-width="2"/><circle cx="26" cy="37" r="2.4" fill="#20313a"/><circle cx="38" cy="37" r="2.4" fill="#20313a"/><path d="M32 43l-3 3h6z" fill="#ef6f5b"/>',
+  tree:'<rect x="28" y="36" width="8" height="22" rx="2" fill="#8c5a37"/><circle cx="32" cy="26" r="19" fill="#4caf50"/><circle cx="22" cy="32" r="10" fill="#43b98d"/>',
+  umbrella:'<path d="M4 32a28 28 0 0 1 56 0z" fill="#7b5ea7"/><path d="M32 32v20a6 6 0 0 0 12 0" stroke="#20313a" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  van:'<rect x="5" y="22" width="54" height="20" rx="5" fill="#3a7bd5"/><rect x="11" y="26" width="15" height="9" rx="2" fill="#dff0ff"/><rect x="32" y="26" width="15" height="9" rx="2" fill="#dff0ff"/><circle cx="18" cy="45" r="6" fill="#20313a"/><circle cx="46" cy="45" r="6" fill="#20313a"/>',
+  water:'<path d="M32 6c9 12 17 20 17 28a17 17 0 0 1-34 0c0-8 8-16 17-28z" fill="#3a9bd5"/><ellipse cx="25" cy="34" rx="4" ry="6" fill="#fff" opacity=".35"/>',
+  grapes:'<g fill="#7b5ea7"><circle cx="24" cy="22" r="7"/><circle cx="40" cy="22" r="7"/><circle cx="18" cy="34" r="7"/><circle cx="32" cy="34" r="7"/><circle cx="46" cy="34" r="7"/><circle cx="25" cy="46" r="7"/><circle cx="39" cy="46" r="7"/></g><path d="M32 15V6" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>',
+  abc:'<rect x="4" y="14" width="26" height="26" rx="6" fill="#ef6f5b"/><text x="17" y="34" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">A</text><rect x="34" y="24" width="26" height="26" rx="6" fill="#3a7bd5"/><text x="47" y="44" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">b</text>',
+  block:'<rect x="10" y="8" width="44" height="48" rx="8" fill="#f6b93b"/><text x="32" y="42" font-size="26" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">Aa</text>',
+  book:'<path d="M6 12h18c5 0 8 3 8 8v34c0-5-3-8-8-8H6z" fill="#3a7bd5"/><path d="M58 12H40c-5 0-8 3-8 8v34c0-5 3-8 8-8h18z" fill="#7b5ea7"/>',
+  flask:'<path d="M26 6h12v13l13 27a6 6 0 0 1-5 9H18a6 6 0 0 1-5-9l13-27z" fill="#e8eefc" stroke="#7b5ea7" stroke-width="3"/><path d="M19 39h26l6 12a4 4 0 0 1-4 5H17a4 4 0 0 1-4-5z" fill="#43b98d"/>'
 };
 const icon = (name, cls='') => `<svg viewBox="0 0 64 64" class="${cls}" aria-hidden="true">${ICONS[name]}</svg>`;
 
@@ -205,24 +251,45 @@ const homeEl=$('#home'), playEl=$('#play'), grid=$('#gameGrid'), titleEl=$('#gTi
 let current=null;
 
 const GAMES = [
-  {id:'count', name:'عدّ الأشياء', desc:'عدّ واختار الرقم الصح', ico:'apple', tint:'t1', icon:'apple'},
-  {id:'add',   name:'الجمع',      desc:'اجمع الأرقام بسرعة',    ico:'sun',   tint:'t2', icon:'sun'},
-  {id:'letter',name:'الحرف الأول',desc:'اعرف أول حرف في الكلمة', ico:'star',  tint:'t3', icon:'star'},
-  {id:'order', name:'رتّب الأرقام',desc:'دوس على الأرقام بالترتيب', ico:'house', tint:'t4', icon:'house'},
-  {id:'memory',name:'لعبة الذاكرة',desc:'لاقي الصور المتشابهة',   ico:'flower',tint:'t5', icon:'flower'},
-  {id:'mul',   name:'الضرب',      desc:'جدول الضرب بسرعة',      ico:'car',   tint:'t6', icon:'car'}
+  {id:'count',  sec:'base', name:'عدّ الأشياء',       desc:'عدّ واختار الرقم الصح',      tint:'t1', icon:'apple'},
+  {id:'add',    sec:'base', name:'الجمع',             desc:'اجمع الأرقام بسرعة',         tint:'t2', icon:'sun'},
+  {id:'letter', sec:'base', name:'الحرف الأول',       desc:'اعرف أول حرف في الكلمة',     tint:'t3', icon:'star'},
+  {id:'order',  sec:'base', name:'رتّب الأرقام',      desc:'دوس على الأرقام بالترتيب',   tint:'t4', icon:'house'},
+  {id:'memory', sec:'base', name:'لعبة الذاكرة',      desc:'لاقي الصور المتشابهة',       tint:'t5', icon:'flower'},
+  {id:'mul',    sec:'base', name:'الضرب',             desc:'جدول الضرب بسرعة',           tint:'t6', icon:'car'},
+  {id:'enabc',  sec:'en',   name:'الحروف الإنجليزية', desc:'الكبير والصغير A و a',       tint:'t7', icon:'abc'},
+  {id:'enword', sec:'en',   name:'كلمات إنجليزي',     desc:'الصورة والكلمة الإنجليزية',  tint:'t8', icon:'book'},
+  {id:'enfirst',sec:'en',   name:'أول حرف إنجليزي',   desc:'الكلمة تبدأ بحرف إيه؟',      tint:'t9', icon:'block'},
+  {id:'science',sec:'sci',  name:'أسئلة علوم',        desc:'إزاي الحاجات بتحصل؟',        tint:'t2', icon:'flask'}
+];
+
+const SECTIONS = [
+  {key:'base', title:'أساسيات'},
+  {key:'en',   title:'إنجليزي · KG2'},
+  {key:'sci',  title:'علوم · إزاي بتحصل'}
 ];
 
 function renderHome(){
-  grid.innerHTML = GAMES.map(g=>`
-    <button class="card ${g.tint}" data-game="${g.id}">
-      <span class="ico">${icon(g.icon)}</span>
-      <b>${g.name}</b><span>${g.desc}</span>
-    </button>`).join('');
+  grid.innerHTML = SECTIONS.map(s=>{
+    const games = GAMES.filter(g=>g.sec===s.key);
+    return `<section class="sec"><h2>${s.title}</h2><div class="grid">${
+      games.map(g=>`<button class="card ${g.tint}" data-game="${g.id}">
+        <span class="ico">${icon(g.icon)}</span>
+        <b>${g.name}</b><span>${g.desc}</span>
+      </button>`).join('')
+    }</div></section>`;
+  }).join('');
   grid.querySelectorAll('[data-game]').forEach(b=>{
     b.addEventListener('click', ()=>{ tone(520,.08); startGame(b.dataset.game); });
   });
 }
+
+/* لينك مباشر للعبة: #play=science */
+function fromHash(){
+  const m = /^#play=([a-z]+)$/.exec(location.hash || '');
+  if (m && GAMES.some(g=>g.id===m[1])) startGame(m[1]);
+}
+window.addEventListener('hashchange', fromHash);
 
 function startGame(id){
   current = GAMES.find(g=>g.id===id);
@@ -254,7 +321,8 @@ $('#btnSound').addEventListener('click', ()=>{
 function setProgress(done, total){ barEl.style.width = Math.round(done/total*100)+'%'; }
 function setScore(n){ scoreEl.textContent = n; }
 
-function choiceButtons(labels, onPick){
+function choiceButtons(labels, onPick, cls){
+  choicesEl.className = 'choices' + (cls ? ' ' + cls : '');
   choicesEl.innerHTML = labels.map((l,i)=>`<button class="choice" data-i="${i}">${l}</button>`).join('');
   [...choicesEl.children].forEach((btn,i)=>{
     btn.addEventListener('click', ()=> onPick(i, btn));
@@ -448,8 +516,229 @@ GAME_IMPL.mul = () => {
   round();
 };
 
+/* ===== إنجليزي KG2 ===== */
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+const EN_WORDS = [
+  {w:'apple',    ar:'تُفّاحة', ic:'apple'},
+  {w:'ball',     ar:'كورة',   ic:'ball'},
+  {w:'cat',      ar:'قطة',    ic:'cat'},
+  {w:'dog',      ar:'كلب',    ic:'dog'},
+  {w:'egg',      ar:'بيضة',   ic:'egg'},
+  {w:'fish',     ar:'سمكة',   ic:'fish'},
+  {w:'grapes',   ar:'عنب',    ic:'grapes'},
+  {w:'hat',      ar:'قبعة',   ic:'hat'},
+  {w:'house',    ar:'بيت',    ic:'house'},
+  {w:'key',      ar:'مفتاح',  ic:'key'},
+  {w:'lion',     ar:'أسد',    ic:'lion'},
+  {w:'moon',     ar:'قمر',    ic:'moon'},
+  {w:'orange',   ar:'برتقانة',ic:'orange'},
+  {w:'pen',      ar:'قلم',    ic:'pen'},
+  {w:'rabbit',   ar:'أرنب',   ic:'rabbit'},
+  {w:'sun',      ar:'شمس',    ic:'sun'},
+  {w:'tree',     ar:'شجرة',   ic:'tree'},
+  {w:'umbrella', ar:'شمسية',  ic:'umbrella'},
+  {w:'van',      ar:'عربية',  ic:'van'},
+  {w:'water',    ar:'مية',    ic:'water'}
+];
+
+/* نطق الكلمة بالإنجليزي بصوت الجهاز */
+function speakEn(t){
+  if(!voiceOn || !t || !('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US'; u.rate = .8; u.pitch = 1.05; u.volume = 1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* 7) الحروف الإنجليزية: الكبير والصغير */
+GAME_IMPL.enabc = () => {
+  const total = 10; let i = 0, score = 0;
+  const queue = shuffle(ABC).slice(0, total);
+  const round = () => {
+    if (i >= total) { setProgress(total,total); return showEnd(score,total); }
+    setProgress(i,total);
+    const L = queue[i], right = L.toLowerCase();
+    stageEl.innerHTML = `<p class="prompt">إيه الحرف الصغير بتاع الحرف ده؟</p>
+      <div class="big lat">${L}</div>`;
+    speak('إيه الحرف الصغير بتاع ' + L + '؟');
+    const opts = [right];
+    const pool = shuffle(ABC.map(c=>c.toLowerCase()).filter(c=>c!==right));
+    while (opts.length < 4) opts.push(pool.pop());
+    const labels = shuffle(opts);
+    choiceButtons(labels, (idx, btn) => {
+      [...choicesEl.children].forEach(x=>x.disabled=true);
+      if (labels[idx] === right) { btn.classList.add('ok'); score++; setScore(score); sndGood(); speakEn(L); }
+      else { btn.classList.add('no'); sndBad();
+        [...choicesEl.children].forEach((x,k)=>{ if(labels[k]===right) x.classList.add('ok'); });
+        speakEn(L + ', ' + right); }
+      i++; setTimeout(round, 1100);
+    }, 'lat');
+  };
+  round();
+};
+
+/* 8) كلمات إنجليزي: الصورة والكلمة */
+GAME_IMPL.enword = () => {
+  const total = 8; let i = 0, score = 0;
+  const queue = shuffle(EN_WORDS);
+  const round = () => {
+    if (i >= total) { setProgress(total,total); return showEnd(score,total); }
+    setProgress(i,total);
+    const item = queue[i % queue.length];
+    stageEl.innerHTML = `<p class="prompt">إيه الكلمة الإنجليزية اللي معناها كده؟</p>
+      <div class="pic">${icon(item.ic)}</div>
+      <div class="word" style="font-size:26px;color:var(--muted)">${item.ar}</div>`;
+    speak('إيه الكلمة الإنجليزية اللي معناها ' + item.ar + '؟');
+    const opts = [item.w];
+    const pool = shuffle(EN_WORDS.filter(x=>x.w!==item.w).map(x=>x.w));
+    while (opts.length < 4) opts.push(pool.pop());
+    const labels = shuffle(opts);
+    choiceButtons(labels, (idx, btn) => {
+      [...choicesEl.children].forEach(x=>x.disabled=true);
+      if (labels[idx] === item.w) { btn.classList.add('ok'); score++; setScore(score); sndGood(); }
+      else { btn.classList.add('no'); sndBad();
+        [...choicesEl.children].forEach((x,k)=>{ if(labels[k]===item.w) x.classList.add('ok'); }); }
+      speakEn(item.w);
+      i++; setTimeout(round, 1200);
+    }, 'lat');
+  };
+  round();
+};
+
+/* 9) أول حرف إنجليزي */
+GAME_IMPL.enfirst = () => {
+  const total = 8; let i = 0, score = 0;
+  const queue = shuffle(EN_WORDS);
+  const round = () => {
+    if (i >= total) { setProgress(total,total); return showEnd(score,total); }
+    setProgress(i,total);
+    const item = queue[i % queue.length];
+    const L = item.w[0].toUpperCase();
+    stageEl.innerHTML = `<p class="prompt">الكلمة دي تبدأ بحرف إيه؟</p>
+      <div class="pic">${icon(item.ic)}</div>
+      <div class="word lat" style="font-size:32px">${item.w}</div>`;
+    speakPrompt();
+    const opts = [L];
+    const pool = shuffle(ABC.filter(c=>c!==L));
+    while (opts.length < 4) opts.push(pool.pop());
+    const labels = shuffle(opts);
+    choiceButtons(labels, (idx, btn) => {
+      [...choicesEl.children].forEach(x=>x.disabled=true);
+      if (labels[idx] === L) { btn.classList.add('ok'); score++; setScore(score); sndGood(); }
+      else { btn.classList.add('no'); sndBad();
+        [...choicesEl.children].forEach((x,k)=>{ if(labels[k]===L) x.classList.add('ok'); }); }
+      speakEn(item.w);
+      i++; setTimeout(round, 1100);
+    }, 'lat');
+  };
+  round();
+};
+
+/* ===== علوم على طريقة "إزاي بتحصل" ===== */
+const SCI = [
+  {q:'ليه السما لونها أزرق؟',
+   a:['علشان البحر أزرق وبينعكس على السما', 'علشان ضوء الشمس الأزرق بيتشتت في الهوا', 'علشان الشمس نفسها لونها أزرق'], c:1,
+   why:'ضوء الشمس فيه كل الألوان. لما يعدّي في الهوا، اللون الأزرق بيتشتت ويتنطر في السما أكتر من باقي الألوان، فبنشوفها زرقا.'},
+  {q:'المطر بينزل إزاي؟',
+   a:['المية بتتبخر، تبقى سحاب، والسحاب لما يتقل ينزل مطر', 'السحاب بيتكسر وينزل مية', 'الشمس بتبعت مية من فوق'], c:0,
+   why:'الشمس بتسخّن مية البحر فتبخّرها. البخار بيطلع لفوق ويبرد ويتحول نقط صغيرة = سحاب. النقط بتكبر لحد ما تبقى تقيلة، فتنزل مطر.'},
+  {q:'ليه بنشوف البرق قبل ما نسمع الرعد؟',
+   a:['علشان الضوء أسرع من الصوت', 'علشان البرق أقرب من الرعد', 'علشان الودن بتسمع بالراحة'], c:0,
+   why:'البرق والرعد بيحصلوا في نفس اللحظة، بس الضوء بيوصل لعنينا أسرع بكتير من الصوت، فبنشوف البرق الأول وبعدها نسمع الرعد.'},
+  {q:'ليه الشمس بتطلع وتغيب كل يوم؟',
+   a:['علشان الشمس بتلف حوالينا', 'علشان الأرض بتلف حوالين نفسها', 'علشان القمر بيغطي الشمس'], c:1,
+   why:'الأرض بتلف حوالين نفسها مرة كل يوم، فكل حتة فيها بتقابل الشمس شوية وتدير ضهرها ليها شوية. ده اللي بيعمل النهار والليل.'},
+  {q:'ليه القمر بيبان شكله مختلف كل يوم؟',
+   a:['علشان القمر بيكبر ويصغر', 'علشان السحاب بيغطيه', 'علشان بيلف حوالين الأرض وبنشوف جزء مختلف من نوره'], c:2,
+   why:'القمر مش بينوّر لوحده، نوره جاي من الشمس. وهو بيلف حوالين الأرض، فبنشوف كل يوم جزء مختلف من الجزء اللي واخد نور.'},
+  {q:'ليه بنتعرق لما الجو يبقى حر؟',
+   a:['علشان الجسم يبرد نفسه', 'علشان الجسم بيطلّع المية الزيادة بس', 'علشان الجلد بيتنفس'], c:0,
+   why:'العرق مية. لما يطلع على الجلد ويتبخر، بيسحب حرارة من الجسم، فالجسم يبرد ودرجة حرارته تفضل مظبوطة.'},
+  {q:'ليه النبات محتاج الشمس؟',
+   a:['علشان الشمس بتدفيه بس', 'علشان بيعمل أكله من الضوء', 'علشان يبان لونه حلو'], c:1,
+   why:'النبات بياخد مية من الأرض وهوا من الجو، وبضوء الشمس بيعمل أكل (سكر) ويطلّع أكسجين. من غير ضوء بيضعف ويموت.'},
+  {q:'ليه بنحس بالبرد لما نطلع من البحر؟',
+   a:['علشان المية اللي على الجلد بتتبخر وتسحب حرارة', 'علشان البحر بيسيب برد جوه الجسم', 'علشان الهوا بيدخل الجسم'], c:0,
+   why:'المية اللي على جسمك بتتبخر، والتبخير بيسحب حرارة من الجلد، فبتحس بالبرد حتى لو الجو حر.'},
+  {q:'الصوت بيوصل لوداننا إزاي؟',
+   a:['عن طريق اهتزاز الهوا', 'عن طريق الضوء', 'عن طريق الريحة'], c:0,
+   why:'أي صوت هو اهتزاز. الاهتزاز بيمشي في الهوا موجات لحد ما يخبط في طبلة الودن، والودن تفهمه صوت.'},
+  {q:'ليه الطيارة تقدر تطير؟',
+   a:['علشان خفيفة زي البالونة', 'علشان أجنحتها بتعمل فرق ضغط في الهوا', 'علشان الموتور بيشيلها لفوق على طول'], c:1,
+   why:'الجناح بيمشي في الهوا بشكل يخلي الهوا اللي فوقه أسرع وضغطه أقل من اللي تحته، فالضغط الأكبر من تحت بيشيل الطيارة لفوق.'},
+  {q:'ليه ظلّك بيبقى طويل آخر النهار؟',
+   a:['علشان الشمس بتقرب من الأرض', 'علشان الشمس بتبقى واطية والشعاع جاي من جنب', 'علشان الضل بيطول لوحده'], c:1,
+   why:'الضل بيتعمل لما حاجة تحجب النور. لما الشمس تبقى واطية آخر النهار، الشعاع جاي من جنب فبيقطع مسافة أطول، والضل يطلع طويل.'},
+  {q:'ليه المغناطيس بيلزق في الحديد ومش في الخشب؟',
+   a:['علشان الحديد فيه حديد بيشد المغناطيس', 'علشان الحديد تقيل', 'علشان الخشب أملس'], c:0,
+   why:'الحديد (وبعض المعادن زي النيكل) فيها حاجة بتمشي ورا المغناطيس وتتشد ليه. الخشب والبلاستيك مفيهمش كده، فالمغناطيس مش بيلزق فيهم.'},
+  {q:'ليه التلج بيسيح لو سيبته بره الفريزر؟',
+   a:['علشان الحرارة بتدخل فيه وتسيّحه', 'علشان الهوا بيأكله', 'علشان التلج بيبقى عطشان'], c:0,
+   why:'التلج مية متجمدة. لما الحرارة تطلع فوق الصفر، جزيئات المية بتبدأ تتحرك وتفك بعضها، فيرجع مية تاني.'},
+  {q:'ليه بنتجشأ؟',
+   a:['علشان بنبلع هوا مع الأكل والشرب', 'علشان الأكل بيطلع تاني', 'علشان المعدة بتتنفس'], c:0,
+   why:'لما ناكل أو نشرب بسرعة بنبلع هوا. الهوا ده بيتجمع في المعدة، ولما يطلع لفوق بيخرج من الزور ويعمل صوت = تجشؤ.'},
+  {q:'ليه السكر الكتير بيبوّظ الأسنان؟',
+   a:['علشان بيخلي لون السن أبيض', 'علشان البكتيريا في بقّك بتاكل السكر وتعمل حامض بيأكل السن', 'علشان السكر جامد على السن'], c:1,
+   why:'في بقّك بكتيريا بتحب السكر. لما تاكل سكر كتير بتعمل حامض، والحامض ده بياكل الطبقة الصلبة اللي على السن، فتبدأ السوسة.'},
+  {q:'ليه بنعطس؟',
+   a:['علشان الجسم بيطلّع حاجة بتضايقه في المناخير', 'علشان بنبقى زهقانين', 'علشان المناخير بتتبرد'], c:0,
+   why:'العطسة رد فعل سريع: تراب أو حبوب لقاح أو ميكروب بيلزق جوه المناخير، فالمخ بيأمر العضلات تطلّعه برّه مع الهوا بسرعة كبيرة.'},
+  {q:'ليه بنتثاءب لما نبقى تعبانين؟',
+   a:['علشان عضلات بقّنا بترتاح لوحدها', 'علشان الجسم تعبان ومحتاج ياخد نفس عميق', 'علشان بنبقى عايزين ننام على طول'], c:1,
+   why:'التثاؤب فتحة بق كبيرة مع نفس عميق، وبيحصل أكتر لما نكون تعبانين أو نعسانين. النفس العميق بيساعد الجسم ياخد أكسجين أكتر ويصحصح شوية.'},
+  {q:'ليه بنقشعر لما نحس بالبرد أو الخوف؟',
+   a:['علشان عضلات صغيرة تحت الجلد بتشد الشعر لفوق', 'علشان الجلد بيتقشّر', 'علشان الشعر بيطول بسرعة'], c:0,
+   why:'تحت كل شعرة عضلة صغيرة. لما نحس بالبرد أو الخوف، المخ بيخليها تشد الشعر فيقف، وده كان بيساعد جسم الإنسان القديم يسخّن نفسه.'},
+  {q:'ليه الأكل بيفضل سليم في التلاجة والتلج؟',
+   a:['علشان البرودة بتبطّئ البكتيريا اللي بتخلي الأكل يبوظ', 'علشان البرودة بتقتل كل حاجة', 'علشان الأكل بيقف عن التغيير للأبد'], c:0,
+   why:'البكتيريا اللي بتخلي الأكل يبوظ بتحب الدفء. لما الحرارة تقل، حركتها تبطّأ أو تقف، فالأكل يفضل سليم مدة أطول.'},
+  {q:'ليه المية بتغلي لما نحطها على النار؟',
+   a:['علشان الحرارة بتخلي جزيئاتها تتحرك بسرعة وتطلع بخار', 'علشان المية بتحب النار', 'علشان الحلة بتسخّن الهوا اللي حوالينها'], c:0,
+   why:'لما المية تسخن، جزيئاتها بتتحرك أسرع وأسرع. لما الحرارة توصل لدرجة الغليان، جزء منها بيبقى بخار ويطلع فقاقيع لفوق.'},
+  {q:'ليه السمكة تقدر تعيش تحت المية وإحنا لأ؟',
+   a:['علشان عندها خياشيم بتاخد الأكسجين من المية', 'علشان المية فيها هوا سايل', 'علشان السمكة بتخزن نفسها'], c:0,
+   why:'إحنا بناخد أكسجين من الهوا برئاتنا. السمكة عندها خياشيم بتسحب الأكسجين اللي مذاب في المية، فتقدر تتنفس تحت المية.'}
+];
+
+/* 10) أسئلة علوم */
+GAME_IMPL.science = () => {
+  const total = 8; let i = 0, score = 0;
+  const queue = shuffle(SCI).slice(0, total);
+  const round = () => {
+    if (i >= total) { setProgress(total,total); return showEnd(score,total); }
+    setProgress(i,total);
+    const q = queue[i];
+    stageEl.innerHTML = `<p class="qbig">${q.q}</p>`;
+    speak(q.q);
+    const order = shuffle(q.a.map((t,k)=>({t, ok:k===q.c})));
+    const okIdx = order.findIndex(x=>x.ok);
+    choiceButtons(order.map(x=>x.t), (idx, btn) => {
+      [...choicesEl.children].forEach(x=>x.disabled=true);
+      const right = idx === okIdx;
+      if (right) { btn.classList.add('ok'); score++; setScore(score); sndGood(); }
+      else { btn.classList.add('no'); sndBad(); choicesEl.children[okIdx].classList.add('ok'); }
+      const why = document.createElement('div');
+      why.className = 'why';
+      why.innerHTML = `<span class="lbl">${right ? 'صح عليك · إزاي بتحصل' : 'الإجابة الصح'}</span>` +
+        (right ? '' : `<div class="ans">${q.a[q.c]}</div>`) +
+        `<b>ليه؟</b> ${q.why}`;
+      stageEl.appendChild(why);
+      speak(q.why);
+      choicesEl.className = 'choices';
+      choicesEl.innerHTML = `<button class="choice" id="nextQ" style="grid-column:1 / -1">كمّل ←</button>`;
+      $('#nextQ').addEventListener('click', ()=>{ i++; round(); });
+    }, 'sci');
+  };
+  round();
+};
+
 /* ================= boot ================= */
 renderHome();
+fromHash();
 </script>
 </body>
 </html>
